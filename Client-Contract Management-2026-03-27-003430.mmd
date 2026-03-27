@@ -1,0 +1,50 @@
+erDiagram
+    PESSOA ||--o{ CLIENTE : é
+    PESSOA ||--o{ ATENDENTE : é
+    CLIENTE ||--o{ CONTRATO : realiza
+    VEICULO ||--o{ CONTRATO : alugado
+    ATENDENTE ||--o{ CONTRATO : gerencia
+    
+    PESSOA {
+        int id PK
+        string cpf UK
+        string nome
+        string sobrenome
+        string email
+    }
+    
+    CLIENTE {
+        int id PK
+        int pessoaId FK
+        string endereco
+        string agencia
+        string conta
+        string banco
+    }
+    
+    ATENDENTE {
+        int id PK
+        int pessoaId FK
+        string matricula UK
+        date dataAdmissao
+    }
+    
+    VEICULO {
+        int id PK
+        string placa UK
+        string marca
+        string modelo
+        string tipo
+    }
+    
+    CONTRATO {
+        int id PK
+        string numero UK
+        date dataCriacao
+        date dataInicio
+        date dataFim
+        string tipoPagamento
+        int clienteId FK
+        int veiculoId FK
+        int atendentId FK
+    }
